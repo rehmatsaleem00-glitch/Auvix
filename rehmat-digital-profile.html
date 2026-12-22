@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehmat – My Digital Profile</title>
+<style>
+:root{--mint:#B8F3D0;--white:#fff;--purple:#C9B6FF;--text:#263B50;--glass:rgba(255,255,255,.62);--line:rgba(255,255,255,.9);--bg1:#e3fbee;--bg2:#fff;--bg3:#eee8ff}
+.dark{--text:#eaf6f3;--glass:rgba(24,54,60,.66);--line:rgba(201,182,255,.3);--bg1:#0d1b2e;--bg2:#0f3430;--bg3:#241f46}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Trebuchet MS",Verdana,sans-serif;color:var(--text);line-height:1.6;overflow-x:hidden;min-height:100vh;background:linear-gradient(-45deg,var(--bg1),var(--bg2),var(--bg3),var(--bg1));background-size:400% 400%;animation:flow 18s ease infinite}
+@keyframes flow{50%{background-position:100% 50%}}
+#bg,#bubbles{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%;overflow:hidden}
+#bubbles i{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--purple) 45%,var(--mint));opacity:.35;box-shadow:0 0 30px var(--purple);animation:float 14s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(60px,-90px) rotate(360deg)}}
+nav{position:fixed;top:10px;left:10px;right:10px;z-index:5;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:10px 16px;border-radius:20px}
+nav b{margin-right:auto;font-size:1.2rem}
+#menu{display:flex;gap:2px;flex-wrap:wrap}
+#menu a{color:inherit;text-decoration:none;padding:6px 10px;border-radius:12px;font-size:.9rem}
+#menu a:hover,#menu a.on{background:var(--purple);color:#263B50}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(38,59,80,.14)}
+section{max-width:1060px;margin:auto;padding:70px 18px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.2}
+h2{font-size:2rem;margin-bottom:24px;text-align:center}
+#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding-top:110px}
+.avatar{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;font:bold 4rem Georgia,serif;color:#263B50;background:radial-gradient(circle at 30% 30%,#fff,var(--mint) 40%,var(--purple));border:5px solid #fff;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+#home h1{font-size:clamp(2.2rem,8vw,4.5rem)}
+#home h1 span{display:inline-block;white-space:pre;animation:drop .7s backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotateX(90deg)}}
+.welcome{font-weight:bold;letter-spacing:1px;animation:drop 1s}
+.btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;font-weight:bold;font-size:.95rem;text-decoration:none;color:#263B50;background:var(--mint);padding:12px 20px;border-radius:14px;box-shadow:0 6px 0 #72c99b,0 12px 20px rgba(38,59,80,.2);transition:.18s;margin:6px}
+.btn.alt{background:var(--purple);box-shadow:0 6px 0 #917bd6,0 12px 20px rgba(38,59,80,.2)}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #72c99b}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.card{border-radius:22px;padding:22px;transition:transform .2s,box-shadow .2s}
+.card:hover{box-shadow:0 0 26px var(--purple)}
+.icon{font-size:2.4rem;display:inline-block;animation:bob 5s ease-in-out infinite}
+.bar{height:14px;border-radius:9px;margin-top:14px;background:linear-gradient(90deg,var(--mint),var(--purple),var(--mint));background-size:200%;animation:flow 3s linear infinite}
+.timeline{border-left:4px solid var(--purple);padding-left:22px;display:grid;gap:16px;max-width:620px;margin:auto}
+.timeline .card{position:relative}
+.timeline .card::before{content:"";position:absolute;left:-33px;top:30px;width:18px;height:18px;border-radius:50%;background:var(--mint);border:3px solid var(--purple)}
+input,textarea,select{width:100%;padding:11px;margin:4px 0 10px;border-radius:12px;border:2px solid var(--purple);font:inherit;background:#fff;color:#263B50}
+dialog{margin:auto;width:min(94vw,500px);max-height:90vh;border:0;border-radius:22px;padding:22px;background:var(--bg2);color:var(--text)}
+dialog::backdrop{background:rgba(10,20,35,.6)}
+img.shot{width:100%;height:170px;object-fit:cover;border-radius:14px}
+.err{color:#c2255c;font-weight:bold}.dark .err{color:#ff9dbb}
+.center{text-align:center}
+footer{text-align:center;padding:24px}
+#burger{display:none}
+#burger,#theme{font-size:1.2rem;background:var(--mint);border:0;border-radius:12px;padding:5px 11px;cursor:pointer}
+@media(max-width:920px){#burger{display:block}#menu{display:none;position:absolute;top:110%;left:0;right:0;padding:12px;border-radius:18px;background:var(--bg2);flex-direction:column}#menu.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bubbles" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav class="glass" aria-label="Main">
+<b>Rehmat</b>
+<div id="menu"></div>
+<button id="theme" aria-label="Switch light or dark mode">🌙</button>
+<button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+</nav>
+<main>
+<section id="home">
+<div class="avatar" role="img" aria-label="Profile picture placeholder">R</div>
+<p class="welcome">WELCOME TO MY PERSONAL PROFILE</p>
+<h1 id="hello" aria-label="Hello! I Am Rehmat."></h1>
+<p>I am a Class 7 student interested in computer technology, programming, creativity and web development.</p>
+<div><a class="btn" href="#about">Explore My Profile</a><a class="btn alt" href="#skills">Discover My Skills</a><a class="btn" href="#projects">View My Projects</a></div>
+</section>
+
+<section id="about"><h2>About Me</h2>
+<div class="grid">
+<div class="card glass"><span class="icon">👋</span><h3>Introduction</h3><p>Hello! My name is Rehmat. I am a student who enjoys learning computer skills, programming and web development.</p><p>I am continuously learning new technologies and developing my knowledge through practical projects.</p></div>
+<div class="card glass"><span class="icon">🪪</span><h3>My Details</h3><p><b>Name:</b> Rehmat</p><p><b>Father's Name:</b> Muhammad Saleem</p><p><b>Class:</b> 7th Student</p></div>
+</div></section>
+
+<section id="education"><h2>My Education</h2>
+<div class="card glass center"><span class="icon">🎓</span><h3>Current Education</h3><p>Class 7</p><div class="bar" aria-hidden="true"></div><p>Learning every day</p></div></section>
+
+<section id="skills"><h2>My Skills</h2><div class="grid" id="skillGrid"></div></section>
+<section id="learning"><h2>What I Am Learning</h2><div class="timeline" id="timeline"></div></section>
+
+<section id="projects"><h2>My Projects</h2>
+<p class="center"><button class="btn" id="add">➕ Add project</button></p>
+<p class="center" id="empty">My projects will appear here as I continue learning and building new things.</p>
+<div class="grid" id="list"></div></section>
+
+<section id="goals"><h2>My Goals</h2><div class="grid" id="goalGrid"></div></section>
+
+<section id="contact"><h2>Contact</h2>
+<form class="card glass" id="form" novalidate style="max-width:560px;margin:auto">
+<p>This is a demonstration form. Messages are not sent or saved.</p>
+<label>Name<input id="cn" autocomplete="name"></label>
+<label>Email<input id="ce" type="email" autocomplete="email"></label>
+<label>Message<textarea id="cm" rows="4"></textarea></label>
+<button class="btn">Test my message</button>
+<p id="status" role="status"></p>
+</form></section>
+</main>
+<footer>Rehmat – My Digital Profile</footer>
+
+<dialog id="editor"><form id="pform">
+<h3 id="etitle">Add project</h3>
+<label>Title<input id="pt" required maxlength="80"></label>
+<label>Description<textarea id="pd" required maxlength="600" rows="3"></textarea></label>
+<label>Category<input id="pc" required maxlength="40"></label>
+<label>Image (optional)<input id="pi" type="file" accept="image/*"></label>
+<label>Link (optional)<input id="pl" type="url" placeholder="https://"></label>
+<p class="err" id="perr" role="alert"></p>
+<button class="btn">Save project</button><button type="button" class="btn alt" id="cancel">Cancel</button>
+</form></dialog>
+<dialog id="viewer"><div id="vbody"></div><button class="btn alt" id="vclose">Close</button></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
+
+const sections={home:'Home',about:'About Me',education:'Education',skills:'My Skills',learning:'Learning',projects:'Projects',goals:'My Goals',contact:'Contact'};
+for(const [id,name] of Object.entries(sections)){const a=el('a','',name);a.href='#'+id;$('menu').append(a)}
+const setMenu=o=>{$('menu').classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o)};
+$('burger').onclick=()=>setMenu(!$('menu').classList.contains('open'));
+$('menu').onclick=()=>setMenu(false);
+function spy(){let cur='home';for(const id in sections)if($(id).getBoundingClientRect().top<160)cur=id;
+if(innerHeight+scrollY>=document.body.scrollHeight-5)cur='contact';
+[...$('menu').children].forEach(a=>a.classList.toggle('on',a.hash==='#'+cur))}
+addEventListener('scroll',spy,{passive:true});spy();
+
+'Hello! I Am Rehmat.'.split(' ').forEach((w,i)=>{const s=el('span','',w+' ');s.style.animationDelay=i*.2+'s';s.setAttribute('aria-hidden','true');$('hello').append(s)});
+
+const skills=[['📝','Microsoft Word','Learning document creation, formatting, editing and professional document design.'],
+['📊','Microsoft Excel','Learning spreadsheets, formulas, data organization and calculations.'],
+['📽️','Microsoft PowerPoint','Learning presentation creation, slide design and animations.'],
+['🐍','Python Programming','Learning Python programming, coding fundamentals, logic and problem solving.'],
+['🌐','Web Development','Learning HTML, CSS, JavaScript and modern web application development.'],
+['🤖','AI Automation','Currently learning AI automation, intelligent workflows, AI-powered tools, task automation and how to use artificial intelligence to simplify everyday digital tasks.']];
+const card=(icon,title,text)=>{const c=el('article','card glass');c.append(el('span','icon',icon),el('h3','',title));if(text)c.append(el('p','',text));return c};
+skills.forEach(s=>{$('skillGrid').append(card(...s));$('timeline').append(card(s[0],s[1],'Currently learning'))});
+[['💻','Become a skilled Web Developer.'],['🐍','Improve my Python programming knowledge.'],['🧠','Learn advanced computer skills.'],['🛠️','Build beautiful and functional web applications.'],['💡','Create innovative digital projects.'],['🚀','Continue learning new technologies.'],['⚙️','Learn AI Automation and create intelligent automated workflows.']].forEach(g=>$('goalGrid').append(card(g[0],g[1])));
+
+if(!calm&&matchMedia('(hover:hover)').matches)document.querySelectorAll('article.card,#about .card').forEach(c=>{
+c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateX(${-y*10}deg) rotateY(${x*10}deg)`};
+c.onpointerleave=()=>c.style.transform=''});
+
+for(let i=0;i<(innerWidth<700?8:16);i++){const b=el('i'),s=20+Math.random()*80;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*95}%;top:${Math.random()*95}%;animation-duration:${9+Math.random()*12}s`;$('bubbles').append(b)}
+
+function theme(d){document.documentElement.classList.toggle('dark',d);$('theme').textContent=d?'☀️':'🌙'}
+theme(load('rehmat-theme')==='dark');
+$('theme').onclick=()=>{const d=!document.documentElement.classList.contains('dark');theme(d);save('rehmat-theme',d?'dark':'light')};
+
+let projects=[],editing=null,image='';
+try{const p=JSON.parse(load('rehmat-projects'));if(Array.isArray(p))projects=p}catch(e){}
+const button=(text,fn,cls='')=>{const b=el('button','btn '+cls,text);b.type='button';b.onclick=()=>fn(b);return b};
+const picture=p=>{const i=el('img','shot');i.src=p.image;i.alt=p.title;return i};
+function render(){$('list').textContent='';$('empty').hidden=projects.length>0;
+projects.forEach((p,n)=>{const c=el('article','card glass');if(p.image)c.append(picture(p));
+c.append(el('h3','',p.title),el('p','',p.category),button('View',()=>view(p)),button('Edit',()=>edit(n),'alt'),
+button('Delete',b=>{if(b.dataset.sure){const old=projects.splice(n,1);if(!save('rehmat-projects',JSON.stringify(projects)))projects.splice(n,0,...old);render()}else{b.dataset.sure=1;b.textContent='Click again to delete'}}));
+$('list').append(c)})}
+function view(p){const v=$('vbody');v.textContent='';if(p.image)v.append(picture(p));v.append(el('h3','',p.title),el('p','',p.category),el('p','',p.description));
+if(/^https?:\/\//i.test(p.link)){const a=el('a','btn','Open project');a.href=p.link;a.target='_blank';a.rel='noopener';v.append(a)}$('viewer').showModal()}
+function edit(n){editing=n;const p=projects[n]||{};$('pform').reset();$('pt').value=p.title||'';$('pd').value=p.description||'';$('pc').value=p.category||'';$('pl').value=p.link||'';image=p.image||'';$('perr').textContent='';$('etitle').textContent=n===null?'Add project':'Edit project';$('editor').showModal()}
+$('add').onclick=()=>edit(null);$('cancel').onclick=()=>$('editor').close();$('vclose').onclick=()=>$('viewer').close();
+const shrink=file=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{const k=Math.min(1,600/Math.max(i.width,i.height)),c=el('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};i.onerror=no;i.src=u});
+$('pform').onsubmit=async e=>{e.preventDefault();
+const p={title:$('pt').value.trim(),description:$('pd').value.trim(),category:$('pc').value.trim(),link:$('pl').value.trim(),image};
+if(!p.title||!p.description||!p.category)return $('perr').textContent='Fill in the title, description and category.';
+if(p.link&&!/^https?:\/\//i.test(p.link))return $('perr').textContent='Start the link with http:// or https://';
+const f=$('pi').files[0];if(f){try{p.image=await shrink(f)}catch(x){return $('perr').textContent='That image could not be read. Try a JPG or PNG.'}}
+const next=[...projects];if(editing===null)next.push(p);else next[editing]=p;
+if(!save('rehmat-projects',JSON.stringify(next)))return $('perr').textContent='Could not save. Browser storage may be full or blocked.';
+projects=next;render();$('editor').close()};
+render();
+
+$('form').onsubmit=e=>{e.preventDefault();const s=$('status');let m='';
+if($('cn').value.trim().length<2)m='Enter your name (at least 2 letters).';
+else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('ce').value.trim()))m='Enter a valid email address.';
+else if($('cm').value.trim().length<10)m='Write a message of at least 10 characters.';
+s.className=m?'err':'';s.textContent=m||'✅ Your form is filled in correctly. This is a demo, so nothing was sent.';if(!m)e.target.reset()};
+
+/* 3D background; CSS bubbles remain if Three.js cannot load */
+if(window.THREE){try{
+const r=new THREE.WebGLRenderer({canvas:$('bg'),alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,1,1,100);cam.position.z=30;
+scene.add(new THREE.AmbientLight(0xffffff,.7));const l=new THREE.DirectionalLight(0xffffff,.6);l.position.set(5,8,10);scene.add(l);
+const geo=[new THREE.SphereGeometry(1.4,24,24),new THREE.TorusGeometry(1.5,.4,12,36),new THREE.IcosahedronGeometry(1.5),new THREE.BoxGeometry(2,2,2),new THREE.OctahedronGeometry(1.5)];
+const items=Array.from({length:innerWidth<700?9:20},(_,i)=>{const m=new THREE.Mesh(geo[i%5],new THREE.MeshPhongMaterial({color:i%2?0xC9B6FF:0x8fe3b4,transparent:true,opacity:.6,shininess:90}));m.position.set((Math.random()-.5)*50,(Math.random()-.5)*32,-Math.random()*18);m.scale.setScalar(.5+Math.random());scene.add(m);return m});
+const size=()=>{r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.render(scene,cam)};
+addEventListener('resize',size);size();
+if(!calm)(function loop(t){items.forEach((m,i)=>{m.rotation.x+=.004;m.rotation.y+=.006;m.position.y+=Math.sin(t/1500+i)*.012;m.position.x+=Math.cos(t/2000+i)*.008});r.render(scene,cam);requestAnimationFrame(loop)})(0);
+}catch(e){}}
+</script>
+</body>
+</html>
