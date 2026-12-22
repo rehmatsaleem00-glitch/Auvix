@@ -91,6 +91,19 @@ footer{text-align:center;padding:24px}
 
 <section id="goals"><h2>My Goals</h2><div class="grid" id="goalGrid"></div></section>
 
+
+<section id="chatbot">
+  <h2>AI Web Developer Chatbot</h2>
+  <div class="card glass" style="padding:12px;overflow:hidden">
+    <iframe
+      src="https://udify.app/chatbot/oD3oNxuGY1C7xvep"
+      title="AI Web Developer Chatbot"
+      style="display:block;width:100%;height:700px;min-height:700px;border:0;border-radius:14px;background:#fff"
+      allow="microphone;clipboard-write">
+    </iframe>
+  </div>
+</section>
+
 <section id="contact"><h2>Contact</h2>
 <form class="card glass" id="form" novalidate style="max-width:560px;margin:auto">
 <p>This is a demonstration form. Messages are not sent or saved.</p>
@@ -123,7 +136,7 @@ const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
 
-const sections={home:'Home',about:'About Me',education:'Education',skills:'My Skills',learning:'Learning',projects:'Projects',goals:'My Goals',contact:'Contact'};
+const sections={home:'Home',about:'About Me',education:'Education',skills:'My Skills',learning:'Learning',projects:'Projects',goals:'My Goals',chatbot:'AI Chatbot',contact:'Contact'};
 for(const [id,name] of Object.entries(sections)){const a=el('a','',name);a.href='#'+id;$('menu').append(a)}
 const setMenu=o=>{$('menu').classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o)};
 $('burger').onclick=()=>setMenu(!$('menu').classList.contains('open'));
